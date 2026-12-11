@@ -1,8 +1,9 @@
 // Import Express.js
+const crypto = require('crypto');
 const express = require('express');
 
 function calculateHmacSignature(payload, secret) {
-  return createHmac('sha256', secret)
+  return crypto.createHmac('sha256', secret)
     .update(payload)
     .digest('hex'); // Change to 'base64' if needed
 }
