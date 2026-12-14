@@ -34,8 +34,7 @@ app.get('/', (req, res) => {
 app.post('/', (req, res) => {
   console.log('Signature:', req.get('X-Hub-Signature-256'));
   console.log(`Raw data ${JSON.stringify(req.body)}`);
-  console.log(`Hash raw ${calculateHmacSignature(req.body)}`);
-  console.log(`Hash string ${calculateHmacSignature(JSON.stringify(req.body))}`);
+  
   const timestamp = new Date().toISOString().replace('T', ' ').slice(0, 19);
   console.log(`\n\nWebhook received ${timestamp}\n`);
   console.log(JSON.stringify(req.body, null, 2));
